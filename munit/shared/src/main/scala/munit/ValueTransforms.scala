@@ -22,7 +22,7 @@ trait ValueTransforms { this: FunSuite =>
   final def munitValueTransform(testValue: => Any): Future[Any] = {
     // Takes an arbitrarily nested future `Future[Future[Future[...]]]` and
     // returns a `Future[T]` where `T` is not a `Future`.
-    def flattenFuture(future: Future[_]): Future[_] = {
+    def flattenFuture(future: Future[?]): Future[?] = {
       val nested: Future[Future[Any]] = future.map { value =>
         val transformed = munitValueTransforms.iterator
           .map(fn => fn(value))

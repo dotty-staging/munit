@@ -15,8 +15,8 @@ case class NodeNIOPath(filename: String) extends Path {
     java.util.regex.Pattern.quote(File.separator)
   def getFileSystem(): FileSystem = ???
   def toRealPath(x: LinkOption*): Path = ???
-  def register(x: WatchService, y: Array[Kind[_]], z: Modifier*): WatchKey = ???
-  def register(x: WatchService, y: Kind[_]*): WatchKey = ???
+  def register(x: WatchService, y: Array[Kind[?]], z: Modifier*): WatchKey = ???
+  def register(x: WatchService, y: Kind[?]*): WatchKey = ???
   def compareTo(x: Path): Int = ???
   private def adjustIndex(idx: Int): Int =
     if (isAbsolute) idx + 1 else idx

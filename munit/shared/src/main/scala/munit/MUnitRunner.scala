@@ -28,12 +28,12 @@ import java.util.concurrent.ExecutionException
 import munit.internal.junitinterface.Settings
 import munit.internal.console.Printers
 
-class MUnitRunner(val cls: Class[_ <: Suite], newInstance: () => Suite)
+class MUnitRunner(val cls: Class[? <: Suite], newInstance: () => Suite)
     extends Runner
     with Filterable
     with Configurable {
 
-  def this(cls: Class[_ <: Suite]) =
+  def this(cls: Class[? <: Suite]) =
     this(MUnitRunner.ensureEligibleConstructor(cls), () => cls.newInstance())
 
   val suite: Suite = newInstance()
@@ -188,13 +188,13 @@ class MUnitRunner(val cls: Class[_ <: Suite], newInstance: () => Suite)
 
   class BeforeEachResult(
       val error: Option[Throwable],
-      val loadedFixtures: List[suite.Fixture[_]]
+      val loadedFixtures: List[suite.Fixture[?]]
   )
   private def runBeforeEach(
       test: suite.Test
   ): BeforeEachResult = {
     val beforeEach = new GenericBeforeEach(test)
-    val fixtures = mutable.ListBuffer.empty[suite.Fixture[_]]
+    val fixtures = mutable.ListBuffer.empty[suite.Fixture[?]]
     val error = foreachUnsafe(
       List(() => suite.beforeEach(beforeEach)) ++
         suite.munitFixtures.map(fixture =>
@@ -210,7 +210,7 @@ class MUnitRunner(val cls: Class[_ <: Suite], newInstance: () => Suite)
 
   private def runAfterEach(
       test: suite.Test,
-      fixtures: List[suite.Fixture[_]]
+      fixtures: List[suite.Fixture[?]]
   ): Unit = {
     val afterEach = new GenericAfterEach(test)
     val error = foreachUnsafe(
@@ -371,18 +371,18 @@ class MUnitRunner(val cls: Class[_ <: Suite], newInstance: () => Suite)
 }
 object MUnitRunner {
   private def ensureEligibleConstructor(
-      cls: Class[_ <: Suite]
-  ): Class[_ <: Suite] = {
+      cls: Class[? <: Suite]
+  ): Class[? <: Suite] = {
     require(
       hasEligibleConstructor(cls),
       s"Class '${cls.getName}' is missing a public empty argument constructor"
     )
     cls
   }
-  private def hasEligibleConstructor(cls: Class[_ <: Suite]): Boolean = {
+  private def hasEligibleConstructor(cls: Class[? <: Suite]): Boolean = {
     try {
       val constructor = cls.getConstructor(
-        new Array[java.lang.Class[_]](0): _*
+        new Array[java.lang.Class[?]](0): _*
       )
       Modifier.isPublic(constructor.getModifiers)
     } catch {

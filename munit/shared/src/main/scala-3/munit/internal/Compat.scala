@@ -7,7 +7,7 @@ object Compat {
   val LazyList = scala.LazyList
   def productElementNames(p: Product): Iterator[String] =
     p.productElementNames
-  def collectionClassName(i: Iterable[_]): String = {
+  def collectionClassName(i: Iterable[?]): String = {
     i.asInstanceOf[{ def collectionClassName: String }].collectionClassName
   }
 }
