@@ -21,7 +21,7 @@ object PlatformCompat {
     Future.fromTry(Try(Await.result(future, duration)))
   }
 
-  def isIgnoreSuite(cls: Class[_]): Boolean =
+  def isIgnoreSuite(cls: Class[?]): Boolean =
     cls.getAnnotationsByType(classOf[munit.IgnoreSuite]).nonEmpty
   def isJVM: Boolean = true
   def isJS: Boolean = false

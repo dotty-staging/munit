@@ -38,14 +38,14 @@ object MUnitPlugin extends AutoPlugin {
   }
   import autoImport._
 
-  override val globalSettings: List[Setting[_ <: Option[Object]]] = List(
+  override val globalSettings: List[Setting[? <: Option[Object]]] = List(
     munitBucketName := Some("munit-test-reports"),
     munitRepository := Option(System.getenv("GITHUB_REPOSITORY")),
     munitRef := Option(System.getenv("GITHUB_REF")),
     munitSha := Option(System.getenv("GITHUB_SHA"))
   )
 
-  override val projectSettings: Seq[Def.Setting[_]] = List(
+  override val projectSettings: Seq[Def.Setting[?]] = List(
     munitReportListener := {
       for {
         credentials <- Option(System.getenv("GOOGLE_APPLICATION_CREDENTIALS"))

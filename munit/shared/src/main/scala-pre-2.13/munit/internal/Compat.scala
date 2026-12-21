@@ -5,6 +5,6 @@ object Compat {
   val LazyList = scala.Stream
   def productElementNames(p: Product): Iterator[String] =
     Iterator.continually("")
-  def collectionClassName(i: Iterable[_]): String =
+  def collectionClassName(i: Iterable[?]): String =
     i.stringPrefix
 }

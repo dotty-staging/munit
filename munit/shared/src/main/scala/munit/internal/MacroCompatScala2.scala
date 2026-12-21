@@ -47,7 +47,7 @@ object MacroCompatScala2 {
     New(
       c.internal.typeRef(
         NoPrefix,
-        c.mirror.staticClass(classOf[Clue[_]].getName()),
+        c.mirror.staticClass(classOf[Clue[?]].getName()),
         List(value.tpe.widen)
       ),
       source,

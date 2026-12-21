@@ -308,7 +308,7 @@ trait Assertions extends MacroCompat.CompileErrorMacro {
     )
   }
 
-  private val munitCapturedClues: mutable.ListBuffer[Clue[_]] =
+  private val munitCapturedClues: mutable.ListBuffer[Clue[?]] =
     mutable.ListBuffer.empty
   def munitCaptureClues[T](thunk: => T): (T, Clues) =
     synchronized {
@@ -321,7 +321,7 @@ trait Assertions extends MacroCompat.CompileErrorMacro {
     munitCapturedClues += c
     c.value
   }
-  def clues(clue: Clue[_]*): Clues = new Clues(clue.toList)
+  def clues(clue: Clue[?]*): Clues = new Clues(clue.toList)
 
   def munitPrint(clue: => Any): String = {
     clue match {
